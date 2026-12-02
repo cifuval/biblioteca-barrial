@@ -1,0 +1,49 @@
+@model List<Libro>
+@{
+    ViewData["Title"] = "Libros del barrio";
+    var buscar = ViewData["Buscar"] as string;
+}
+
+<h1>Libros del barrio</h1>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-auto">
+        <input name="buscar" value="@buscar" class="form-control" placeholder="Buscar por título o autor" />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-success">Buscar</button>
+    </div>
+</form>
+
+@if (Model.Count == 0)
+{
+    <p class="text-muted">Todavía no hay libros.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr><th>Título</th><th>Autor</th><th>Dueño</th><th>Estado</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var libro in Model)
+            {
+                <tr>
+                    <td>@libro.Titulo</td>
+                    <td>@libro.Autor</td>
+                    <td>@libro.Usuario?.Nombre</td>
+                    <td>
+                        @if (libro.Disponible)
+                        {
+                            <span class="badge bg-success">Disponible</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Prestado</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

@@ -1,0 +1,14 @@
+@model Libro
+@{
+    ViewData["Title"] = "Editar libro";
+}
+
+<h1>Editar libro</h1>
+
+<form method="post" asp-action="Editar" asp-route-id="@Model.Id" class="col-md-5">
+    <partial name="_Campos" model="Model" />
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,17 @@
+@model Libro
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+<div class="mb-3">
+    <label asp-for="Titulo" class="form-label">Título</label>
+    <input asp-for="Titulo" class="form-control" />
+    <span asp-validation-for="Titulo" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Autor" class="form-label">Autor</label>
+    <input asp-for="Autor" class="form-control" />
+    <span asp-validation-for="Autor" class="text-danger"></span>
+</div>
+
+<button type="submit" class="btn btn-success">Guardar</button>
+<a asp-action="Index" class="btn btn-link">Cancelar</a>

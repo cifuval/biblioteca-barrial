@@ -1,0 +1,29 @@
+@model IngresoVista
+@{
+    ViewData["Title"] = "Ingresar";
+}
+
+<h1>Ingresar</h1>
+
+<form method="post" asp-action="Ingresar" class="col-md-5">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="Volver" />
+
+    <div class="mb-3">
+        <label asp-for="NombreUsuario" class="form-label">Usuario</label>
+        <input asp-for="NombreUsuario" class="form-control" />
+        <span asp-validation-for="NombreUsuario" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Clave" class="form-label">Contraseña</label>
+        <input asp-for="Clave" class="form-control" />
+        <span asp-validation-for="Clave" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">Ingresar</button>
+    <a asp-action="Registro" class="btn btn-link">Crear cuenta</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
