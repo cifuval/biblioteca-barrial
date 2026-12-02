@@ -1,0 +1,50 @@
+@model List<Libro>
+@{
+    ViewData["Title"] = "Mis libros";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Mis libros</h1>
+    <a asp-action="Crear" class="btn btn-success">Agregar libro</a>
+</div>
+
+@if (Model.Count == 0)
+{
+    <p class="text-muted">Aún no has agregado libros.</p>
+}
+else
+{
+    <table class="table align-middle">
+        <thead>
+            <tr><th>Título</th><th>Autor</th><th>Estado</th><th></th></tr>
+        </thead>
+        <tbody>
+            @foreach (var libro in Model)
+            {
+                <tr>
+                    <td>@libro.Titulo</td>
+                    <td>@libro.Autor</td>
+                    <td>
+                        @if (libro.Disponible)
+                        {
+                            <span class="badge bg-success">Disponible</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Prestado</span>
+                        }
+                    </td>
+                    <td class="text-end">
+                        <a asp-action="Editar" asp-route-id="@libro.Id" class="btn btn-sm btn-outline-secondary">Editar</a>
+                        <form asp-action="CambiarEstado" asp-route-id="@libro.Id" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-outline-primary">@(libro.Disponible ? "Marcar prestado" : "Marcar disponible")</button>
+                        </form>
+                        <form asp-action="Eliminar" asp-route-id="@libro.Id" method="post" class="d-inline" onsubmit="return confirm('¿Eliminar este libro?');">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Eliminar</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

@@ -1,0 +1,14 @@
+@model Libro
+@{
+    ViewData["Title"] = "Agregar libro";
+}
+
+<h1>Agregar libro</h1>
+
+<form method="post" asp-action="Crear" class="col-md-5">
+    <partial name="_Campos" model="Model" />
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
