@@ -1,0 +1,59 @@
+@model List<Libro>
+@{
+    ViewData["Title"] = "Disponibles";
+    var buscar = ViewData["Buscar"] as string;
+    var yo = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+    var sesion = User.Identity?.IsAuthenticated == true;
+}
+
+<h1>Libros disponibles</h1>
+
+<partial name="_Mensajes" />
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-auto">
+        <input name="buscar" value="@buscar" class="form-control" placeholder="Buscar por título o autor" />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-success">Buscar</button>
+    </div>
+</form>
+
+@if (Model.Count == 0)
+{
+    <p class="text-muted">No hay libros disponibles en este momento.</p>
+}
+else
+{
+    <table class="table align-middle">
+        <thead>
+            <tr><th>Título</th><th>Autor</th><th>Dueño</th><th></th></tr>
+        </thead>
+        <tbody>
+            @foreach (var libro in Model)
+            {
+                <tr>
+                    <td>@libro.Titulo</td>
+                    <td>@libro.Autor</td>
+                    <td>@libro.Usuario?.Nombre</td>
+                    <td class="text-end">
+                        @if (!sesion)
+                        {
+                            <a asp-controller="Cuenta" asp-action="Ingresar" class="btn btn-sm btn-outline-secondary">Ingresa para pedirlo</a>
+                        }
+                        else if (libro.UsuarioId.ToString() == yo)
+                        {
+                            <span class="text-muted">Es tuyo</span>
+                        }
+                        else
+                        {
+                            <form asp-controller="Prestamos" asp-action="Pedir" asp-route-id="@libro.Id" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-success">Pedir prestado</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

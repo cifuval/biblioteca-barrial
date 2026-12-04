@@ -19,6 +19,7 @@ public class MisLibrosController : Controller
     public async Task<IActionResult> Index()
     {
         var libros = await db.Libros
+            .Include(l => l.Prestamos)
             .Where(l => l.UsuarioId == UsuarioId)
             .OrderBy(l => l.Titulo)
             .ToListAsync();
@@ -81,15 +82,23 @@ public class MisLibrosController : Controller
         return RedirectToAction(nameof(Index));
     }
 
-    // UPDATE: prestado / disponible
+    // UPDATE: prestado / disponible (solo si no hay un préstamo registrado)
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> CambiarEstado(int id)
     {
-        var libro = await db.Libros.FirstOrDefaultAsync(l => l.Id == id && l.UsuarioId == UsuarioId);
+        var libro = await db.Libros
+            .Include(l => l.Prestamos)
+            .FirstOrDefaultAsync(l => l.Id == id && l.UsuarioId == UsuarioId);
         if (libro is null)
         {
             return NotFound();
+        }
+
+        if (libro.PrestamoActivo is not null)
+        {
+            TempData["Error"] = "Ese libro está prestado a otro vecino. Márcalo como devuelto en \"Libros prestados\".";
+            return RedirectToAction(nameof(Index));
         }
 
         libro.Disponible = !libro.Disponible;

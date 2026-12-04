@@ -1,0 +1,108 @@
+@model PrestamosVista
+@{
+    ViewData["Title"] = "Libros prestados";
+}
+
+<h1>Libros prestados</h1>
+
+<partial name="_Mensajes" />
+
+@if (Model.EsAdmin)
+{
+    <p class="text-muted">Como administrador ves todos los préstamos activos. Puedes cambiar la fecha de devolución o marcar un libro como devuelto.</p>
+
+    @if (Model.Todos.Count == 0)
+    {
+        <p class="text-muted">No hay libros prestados en este momento.</p>
+    }
+    else
+    {
+        <table class="table align-middle">
+            <thead>
+                <tr><th>Libro</th><th>Dueño</th><th>Lo tiene</th><th>Vence</th><th>Tiempo</th><th></th></tr>
+            </thead>
+            <tbody>
+                @foreach (var p in Model.Todos)
+                {
+                    var fechaTexto = Tiempo.ALocal(p.FechaVencimiento).ToString("yyyy-MM-dd");
+                    var vencido = Tiempo.Vencido(p.FechaVencimiento);
+                    <tr>
+                        <td>@p.Libro?.Titulo</td>
+                        <td>@p.Libro?.Usuario?.Nombre</td>
+                        <td>@p.Usuario?.Nombre</td>
+                        <td>@Tiempo.ALocal(p.FechaVencimiento).ToString("dd/MM/yyyy HH:mm")</td>
+                        <td class="@(vencido ? "text-danger fw-bold" : "")">@Tiempo.Restante(p.FechaVencimiento)</td>
+                        <td class="text-end">
+                            <form asp-action="CambiarFecha" asp-route-id="@p.Id" method="post" class="d-inline-flex gap-1">
+                                <input type="date" name="fecha" value="@fechaTexto" class="form-control form-control-sm" />
+                                <button type="submit" class="btn btn-sm btn-outline-primary">Cambiar fecha</button>
+                            </form>
+                            <form asp-action="Devolver" asp-route-id="@p.Id" method="post" class="d-inline" onsubmit="return confirm('¿El libro ya fue devuelto?');">
+                                <button type="submit" class="btn btn-sm btn-success">Marcar devuelto</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+}
+else
+{
+    <h2 class="h5">Los libros que tengo prestados</h2>
+    @if (Model.Mios.Count == 0)
+    {
+        <p class="text-muted">No tienes libros prestados. Mira los <a asp-controller="Libros" asp-action="Disponibles">disponibles</a>.</p>
+    }
+    else
+    {
+        <table class="table align-middle">
+            <thead>
+                <tr><th>Libro</th><th>Dueño</th><th>Vence</th><th>Tiempo para devolverlo</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var p in Model.Mios)
+                {
+                    var vencido = Tiempo.Vencido(p.FechaVencimiento);
+                    <tr>
+                        <td>@p.Libro?.Titulo</td>
+                        <td>@p.Libro?.Usuario?.Nombre</td>
+                        <td>@Tiempo.ALocal(p.FechaVencimiento).ToString("dd/MM/yyyy HH:mm")</td>
+                        <td class="@(vencido ? "text-danger fw-bold" : "")">@Tiempo.Restante(p.FechaVencimiento)</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+
+    <h2 class="h5 mt-4">Mis libros que están prestados</h2>
+    @if (Model.DeMisLibros.Count == 0)
+    {
+        <p class="text-muted">Ninguno de tus libros está prestado.</p>
+    }
+    else
+    {
+        <table class="table align-middle">
+            <thead>
+                <tr><th>Libro</th><th>Lo tiene</th><th>Vence</th><th>Tiempo</th><th></th></tr>
+            </thead>
+            <tbody>
+                @foreach (var p in Model.DeMisLibros)
+                {
+                    var vencido = Tiempo.Vencido(p.FechaVencimiento);
+                    <tr>
+                        <td>@p.Libro?.Titulo</td>
+                        <td>@p.Usuario?.Nombre</td>
+                        <td>@Tiempo.ALocal(p.FechaVencimiento).ToString("dd/MM/yyyy HH:mm")</td>
+                        <td class="@(vencido ? "text-danger fw-bold" : "")">@Tiempo.Restante(p.FechaVencimiento)</td>
+                        <td class="text-end">
+                            <form asp-action="Devolver" asp-route-id="@p.Id" method="post" class="d-inline" onsubmit="return confirm('¿Ya te devolvieron el libro?');">
+                                <button type="submit" class="btn btn-sm btn-success">Marcar devuelto</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+}

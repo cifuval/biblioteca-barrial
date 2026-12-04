@@ -9,4 +9,5 @@ public class Usuario
     public int IntentosFallidos { get; set; }
     public DateTime? BloqueadoHasta { get; set; }
     public List<Libro> Libros { get; set; } = new();
+    public List<Prestamo> Prestamos { get; set; } = new();
 }
