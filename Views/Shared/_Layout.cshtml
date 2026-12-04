@@ -14,6 +14,11 @@
                 @if (User.Identity?.IsAuthenticated == true)
                 {
                     <a class="nav-link" asp-controller="MisLibros" asp-action="Index">Mis libros</a>
+                @if (User.IsInRole("Admin"))
+                {
+                    <a class="nav-link" asp-controller="Admin" asp-action="Usuarios">Usuarios</a>
+                }
+                    <a class="nav-link" asp-controller="Cuenta" asp-action="Seguridad">Mi cuenta</a>
                     <span class="navbar-text mx-2">Hola, @User.Identity.Name</span>
                     <form asp-controller="Cuenta" asp-action="Salir" method="post" class="d-inline">
                         <button type="submit" class="btn btn-sm btn-outline-light">Salir</button>

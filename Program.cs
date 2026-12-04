@@ -10,6 +10,7 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
     {
         opciones.LoginPath = "/Cuenta/Ingresar";
         opciones.ReturnUrlParameter = "volver";
+        opciones.AccessDeniedPath = "/";
     });
 builder.Services.AddAuthorization();
 

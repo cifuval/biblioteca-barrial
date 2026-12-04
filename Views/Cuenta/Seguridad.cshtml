@@ -1,0 +1,23 @@
+@{
+    ViewData["Title"] = "Mi cuenta";
+}
+
+<h1>Mi cuenta</h1>
+
+@if (TempData["Mensaje"] is string mensaje)
+{
+    <div class="alert alert-success col-md-7">@mensaje</div>
+}
+
+<h2 class="h5 mt-4">Contraseña</h2>
+<a asp-action="CambiarClave" class="btn btn-outline-success">Cambiar mi contraseña</a>
+
+<h2 class="h5 mt-4">Código de recuperación</h2>
+<p class="col-md-7">
+    Sirve para cambiar tu contraseña si la olvidas.
+    Si perdiste el tuyo, o tu cuenta no tiene uno todavía, genera uno nuevo. El anterior dejará de servir.
+</p>
+
+<form asp-action="NuevoCodigo" method="post" onsubmit="return confirm('El código anterior dejará de servir. ¿Continuar?');">
+    <button type="submit" class="btn btn-success">Generar un código nuevo</button>
+</form>

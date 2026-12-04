@@ -1,0 +1,14 @@
+@model string
+@{
+    ViewData["Title"] = "Tu código de recuperación";
+}
+
+<h1>Tu código de recuperación</h1>
+
+<div class="alert alert-warning col-md-7">
+    Guárdalo ahora. <strong>Solo se muestra esta vez.</strong> Es la única forma de recuperar tu contraseña si la olvidas.
+</div>
+
+<p class="display-6 font-monospace">@Model</p>
+
+<a asp-controller="MisLibros" asp-action="Index" class="btn btn-success">Ya lo guardé, continuar</a>
