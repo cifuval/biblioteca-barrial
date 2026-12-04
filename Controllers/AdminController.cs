@@ -81,6 +81,16 @@ public class AdminController : Controller
             return RedirectToAction(nameof(Usuarios));
         }
 
+        // Los libros que tenía prestados vuelven a quedar disponibles.
+        var prestamosActivos = await db.Prestamos
+            .Include(p => p.Libro)
+            .Where(p => p.UsuarioId == id && p.FechaDevolucion == null)
+            .ToListAsync();
+        foreach (var prestamo in prestamosActivos)
+        {
+            prestamo.Libro!.Disponible = true;
+        }
+
         db.Usuarios.Remove(usuario);
         await db.SaveChangesAsync();
 

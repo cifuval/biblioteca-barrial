@@ -52,6 +52,40 @@ namespace Biblioteca.Migrations
                     b.ToTable("Libros");
                 });
 
+            modelBuilder.Entity("Prestamo", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime?>("FechaDevolucion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("FechaPrestamo")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("FechaVencimiento")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("LibroId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("UsuarioId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("LibroId")
+                        .IsUnique()
+                        .HasFilter("\"FechaDevolucion\" IS NULL");
+
+                    b.HasIndex("UsuarioId");
+
+                    b.ToTable("Prestamos");
+                });
+
             modelBuilder.Entity("Usuario", b =>
                 {
                     b.Property<int>("Id")
@@ -104,9 +138,35 @@ namespace Biblioteca.Migrations
                     b.Navigation("Usuario");
                 });
 
+            modelBuilder.Entity("Prestamo", b =>
+                {
+                    b.HasOne("Libro", "Libro")
+                        .WithMany("Prestamos")
+                        .HasForeignKey("LibroId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Usuario", "Usuario")
+                        .WithMany("Prestamos")
+                        .HasForeignKey("UsuarioId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Libro");
+
+                    b.Navigation("Usuario");
+                });
+
+            modelBuilder.Entity("Libro", b =>
+                {
+                    b.Navigation("Prestamos");
+                });
+
             modelBuilder.Entity("Usuario", b =>
                 {
                     b.Navigation("Libros");
+
+                    b.Navigation("Prestamos");
                 });
 #pragma warning restore 612, 618
         }

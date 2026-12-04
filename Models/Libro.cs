@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 public class Libro
 {
@@ -16,4 +17,10 @@ public class Libro
 
     public int UsuarioId { get; set; }
     public Usuario? Usuario { get; set; }
+
+    public List<Prestamo> Prestamos { get; set; } = new();
+
+    // El préstamo que está vigente (si lo hay). No se guarda en la base.
+    [NotMapped]
+    public Prestamo? PrestamoActivo => Prestamos.FirstOrDefault(p => p.FechaDevolucion == null);
 }

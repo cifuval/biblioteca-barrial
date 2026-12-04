@@ -1,10 +1,10 @@
 @model List<Libro>
 @{
-    ViewData["Title"] = "Libros del barrio";
+    ViewData["Title"] = "Catálogo";
     var buscar = ViewData["Buscar"] as string;
 }
 
-<h1>Libros del barrio</h1>
+<h1>Catálogo del barrio</h1>
 
 <form method="get" class="row g-2 mb-3">
     <div class="col-auto">
@@ -28,6 +28,7 @@ else
         <tbody>
             @foreach (var libro in Model)
             {
+                var activo = libro.PrestamoActivo;
                 <tr>
                     <td>@libro.Titulo</td>
                     <td>@libro.Autor</td>
@@ -40,6 +41,10 @@ else
                         else
                         {
                             <span class="badge bg-secondary">Prestado</span>
+                            @if (activo is not null)
+                            {
+                                <small class="text-muted ms-1">@Tiempo.Restante(activo.FechaVencimiento)</small>
+                            }
                         }
                     </td>
                 </tr>
