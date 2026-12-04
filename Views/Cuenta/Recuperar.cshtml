@@ -1,0 +1,38 @@
+@model RecuperarVista
+@{
+    ViewData["Title"] = "Recuperar contraseña";
+}
+
+<h1>Recuperar contraseña</h1>
+
+<form method="post" asp-action="Recuperar" class="col-md-5">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="NombreUsuario" class="form-label">Usuario</label>
+        <input asp-for="NombreUsuario" class="form-control" />
+        <span asp-validation-for="NombreUsuario" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Codigo" class="form-label">Código de recuperación</label>
+        <input asp-for="Codigo" class="form-control" placeholder="XXXX-XXXX-XXXX" autocomplete="off" />
+        <span asp-validation-for="Codigo" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="ClaveNueva" class="form-label">Contraseña nueva</label>
+        <input asp-for="ClaveNueva" class="form-control" />
+        <span asp-validation-for="ClaveNueva" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="ConfirmarClave" class="form-label">Repite la contraseña</label>
+        <input asp-for="ConfirmarClave" class="form-control" />
+        <span asp-validation-for="ConfirmarClave" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">Cambiar contraseña</button>
+    <a asp-action="Ingresar" class="btn btn-link">Volver</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

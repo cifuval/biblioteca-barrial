@@ -1,0 +1,33 @@
+@model CambiarClaveVista
+@{
+    ViewData["Title"] = "Cambiar contraseña";
+}
+
+<h1>Cambiar contraseña</h1>
+
+<form method="post" asp-action="CambiarClave" class="col-md-5">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="ClaveActual" class="form-label">Contraseña actual</label>
+        <input asp-for="ClaveActual" class="form-control" />
+        <span asp-validation-for="ClaveActual" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="ClaveNueva" class="form-label">Contraseña nueva</label>
+        <input asp-for="ClaveNueva" class="form-control" />
+        <span asp-validation-for="ClaveNueva" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="ConfirmarClave" class="form-label">Repite la contraseña nueva</label>
+        <input asp-for="ConfirmarClave" class="form-control" />
+        <span asp-validation-for="ConfirmarClave" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">Guardar</button>
+    <a asp-action="Seguridad" class="btn btn-link">Cancelar</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

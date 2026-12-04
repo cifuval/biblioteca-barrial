@@ -1,0 +1,15 @@
+@model ClaveTemporalVista
+@{
+    ViewData["Title"] = "Contraseña temporal";
+}
+
+<h1>Contraseña temporal</h1>
+
+<div class="alert alert-warning col-md-8">
+    Nueva contraseña de <strong>@Model.NombreUsuario</strong>. <strong>Solo se muestra esta vez.</strong>
+    Entrégasela a la persona y pídele que la cambie en <em>Mi cuenta</em> apenas ingrese.
+</div>
+
+<p class="display-6 font-monospace">@Model.Clave</p>
+
+<a asp-action="Usuarios" class="btn btn-success">Volver a usuarios</a>
